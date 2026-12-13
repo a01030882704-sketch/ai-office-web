@@ -276,6 +276,8 @@
       who.title = state.email || "";
     }
     startPolling();
+    autoGrow($("#desk-input"));
+    autoGrow($("#room-input"));
     refreshDesk();
     refreshRoom();
   }
@@ -546,6 +548,11 @@
     return wrap;
   }
 
+  function scrollRoomToBottom() {
+    var list = $("#room-list");
+    if (list) list.scrollTop = list.scrollHeight;
+  }
+
   function renderRoom() {
     var list = $("#room-list");
     if (!list) return;
@@ -734,9 +741,12 @@
     if (desk) desk.classList.toggle("is-active", tab === "desk");
     if (room) room.classList.toggle("is-active", tab === "room");
 
-    if (tab === "desk") refreshDesk();
-    else {
-      renderRoom();
+    if (tab === "desk") {
+      autoGrow($("#desk-input"));
+      refreshDesk();
+    } else {
+      autoGrow($("#room-input"));
+      scrollRoomToBottom();
       refreshRoom();
     }
   }

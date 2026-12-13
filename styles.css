@@ -329,6 +329,7 @@ body {
   min-width: 0;
   width: 100%;
   resize: none;
+  min-height: 44px;
   max-height: 132px;
   font-family: inherit;
   font-size: 15px;
