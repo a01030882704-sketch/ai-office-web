@@ -258,7 +258,9 @@
             var message = "로그인에 실패했어요. 다시 시도해 주세요.";
             if (res.status === 403) message = "허용된 구글 계정이 아니에요. 관리자 ALLOWED_EMAILS를 확인해 주세요.";
             if (res.status === 500) message = "릴레이 서버 설정(GOOGLE_CLIENT_ID 등)이 아직 비어 있어요.";
-            if (res.status === 401) message = "구글 토큰을 확인하지 못했어요. 다시 로그인해 주세요.";
+            if (res.status === 401) {
+              message = "구글 토큰을 확인하지 못했어요. 다시 로그인해 주세요." + (data && data.detail ? " (" + data.detail + ")" : "");
+            }
             showLoginError(message);
           });
       })
