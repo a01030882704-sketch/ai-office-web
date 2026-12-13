@@ -7,5 +7,5 @@ window.AI_OFFICE_CONFIG = {
   GOOGLE_CLIENT_ID: "1044456975322-u6nu3512tgptb3it913mlh02qn3bn8oa.apps.googleusercontent.com",
 
   // Render에 배포한 릴레이 주소 (끝에 / 없이)
-  RELAY_BASE_URL: "https://YOUR-RELAY-SERVICE.onrender.com",
+  RELAY_BASE_URL: "https://ai-office-relay-zp9k.onrender.com",
 };
